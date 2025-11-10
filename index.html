@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kavya A — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Kavya A — Computer Science Student | AI • ML • Web Developer" />
+  <style>
+    :root{
+      --bg1: #2e0653;
+      --bg2: #6c2aa0;
+      --accent: #9b5cf6;
+      --muted: #bdb6d9;
+      --card: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.06);
+      --glass-strong: rgba(255,255,255,0.09);
+      --max-width: 1100px;
+    }
+    /* ---------- Reset ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      background: linear-gradient(120deg, var(--bg1) 0%, var(--bg2) 50%, #a474f8 100%);
+      overflow-x:hidden;
+    }
+
+    /* ---------- Animated gradient + soft blobs ---------- */
+    .animated-bg{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background: linear-gradient(120deg, #2e0653 0%, #6c2aa0 40%, #a474f8 100%);
+      animation: gradientShift 12s ease infinite;
+      filter: saturate(1.05);
+    }
+    @keyframes gradientShift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    /* floating translucent blobs */
+    .blob{
+      position:fixed;
+      border-radius:50%;
+      filter: blur(40px) saturate(120%);
+      opacity:0.25;
+      z-index:-1;
+      mix-blend-mode: screen;
+    }
+    .blob.a{width:420px;height:420px;background:radial-gradient(circle at 20% 10%, rgba(255,255,255,0.18), transparent 40%); top:-80px; left:-40px; animation: floatA 18s ease-in-out infinite;}
+    .blob.b{width:360px;height:360px;background:radial-gradient(circle at 80% 80%, rgba(255,255,255,0.12), transparent 40%); bottom:-80px; right:-40px; animation: floatB 16s ease-in-out infinite;}
+    .blob.c{width:260px;height:260px;background:radial-gradient(circle at 40% 60%, rgba(155,92,246,0.12), transparent 40%); top:180px; right:10%; animation: floatC 20s ease-in-out infinite;}
+    @keyframes floatA{0%{transform:translateY(0)}50%{transform:translateY(35px) rotate(8deg)}100%{transform:translateY(0)}}
+    @keyframes floatB{0%{transform:translateY(0)}50%{transform:translateY(-25px) rotate(-6deg)}100%{transform:translateY(0)}}
+    @keyframes floatC{0%{transform:translateY(0)}50%{transform:translateY(45px)}100%{transform:translateY(0)}}
+
+    /* ---------- Container ---------- */
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:28px;padding-top:36px}
+
+    /* ---------- Navbar ---------- */
+    header{
+      position:fixed;
+      left:0;right:0;
+      top:12px;
+      z-index:30;
+      display:flex;
+      justify-content:center;
+      pointer-events:none;
+    }
+    nav{
+      pointer-events:auto;
+      width:calc(100% - 36px);
+      max-width:var(--max-width);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      backdrop-filter: blur(8px) saturate(120%);
+      border-radius:12px;
+      padding:10px 16px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+      box-shadow:0 6px 22px rgba(0,0,0,0.3);
+    }
+    .brand{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:999px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border:1px solid rgba(255,255,255,0.06);font-weight:700;color:#fff;font-size:16px;
+    }
+    .nav-links{display:flex;gap:14px;align-items:center;margin-left:auto}
+    .nav-links a{
+      color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px;opacity:0.92;
+      transition:all .22s ease;
+    }
+    .nav-links a:hover{transform:translateY(-2px);background:rgba(255,255,255,0.04)}
+    .nav-links a.active{box-shadow:inset 0 -2px 0 var(--accent); color:var(--accent)}
+    .socials{display:flex;gap:10px;margin-left:6px}
+    .icon-btn{
+      display:inline-grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);
+      background:transparent;text-decoration:none;color:#fff;font-size:15px;transition:transform .18s ease, background .18s ease;opacity:0.98;
+    }
+    .icon-btn:hover{transform:translateY(-3px);background:rgba(255,255,255,0.03)}
+
+    /* ---------- Hero / Home ---------- */
+    .hero{
+      min-height:78vh;
+      display:flex;
+      align-items:center;
+      padding-top:36px;
+      padding-bottom:36px;
+    }
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    @media (max-width:920px){.hero-grid{grid-template-columns:1fr;}}
+    .intro{
+      max-width:720px;
+      padding:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 10px 30px rgba(15,8,38,0.45);
+    }
+    .title{font-size:32px;margin:0 0 8px 0;font-weight:700;letter-spacing:-0.4px}
+    .sub{margin:0 0 18px 0;color:var(--muted);font-weight:500}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;background:linear-gradient(90deg,var(--accent), #7b49f0);
+      color:#fff;box-shadow:0 8px 20px rgba(107,64,204,0.16);border:none;cursor:pointer;transition:transform .16s ease, box-shadow .16s;
+    }
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.07);color:#fff}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(107,64,204,0.22)}
+
+    /* portrait / card */
+    .side-card{
+      padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.04);
+      display:flex;flex-direction:column;gap:12px;align-items:center;
+    }
+    .avatar{
+      width:140px;height:140px;border-radius:18px;background:linear-gradient(180deg,#fff1 0%, #fff1 100%);
+      border:1px solid rgba(255,255,255,0.06);display:grid;place-items:center;font-weight:700;font-size:26px;
+    }
+    .contact-mini{width:100%;display:flex;flex-direction:column;gap:8px}
+    .mini-row{display:flex;justify-content:space-between;align-items:center;width:100%}
+    .mini-label{font-size:13px;color:var(--muted)}
+    .mini-value{font-weight:600}
+
+    /* ---------- Sections ---------- */
+    section{padding:54px 0;border-radius:10px}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .section-title h2{margin:0;font-size:20px}
+    .section-sub{color:var(--muted);font-size:14px;margin:0}
+    .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:980px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.card-grid{grid-template-columns:1fr}}
+
+    /* skills list */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{
+      padding:10px 12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.04);font-weight:600;font-size:14px;
+      transition:transform .16s ease, box-shadow .16s ease;
+    }
+    .skill:hover{transform:translateY(-6px);box-shadow:0 10px 26px rgba(0,0,0,0.25)}
+
+    /* project card */
+    .project{
+      background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(0,0,0,0.42)}
+    .project h3{margin:0 0 8px 0}
+    .project p{margin:0 0 12px;color:var(--muted)}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.03)}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:22px}
+    @media (max-width:920px){.contact-grid{grid-template-columns:1fr}}
+
+    .contact-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04)}
+    .contact-field{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+    .input, .textarea{
+      padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);
+      background:transparent;color:#fff;font-weight:600;
+    }
+    .textarea{min-height:120px;resize:vertical}
+    .meta{color:var(--muted);font-size:14px;margin-top:8px}
+
+    footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    a.link-inline{color:#fff;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,0.06)}
+    .shadow-soft{box-shadow:0 12px 40px rgba(20,8,60,0.3)}
+
+    /* responsive tweaks */
+    @media (max-width:520px){
+      .title{font-size:26px}
+      nav{padding:8px}
+      .logo{width:40px;height:40px;font-size:15px}
+      .nav-links a{font-size:13px;padding:8px 10px}
+    }
+  </style>
+</head>
+<body>
+  <!-- animated background layers -->
+  <div class="animated-bg" aria-hidden="true"></div>
+  <div class="blob a" aria-hidden="true"></div>
+  <div class="blob b" aria-hidden="true"></div>
+  <div class="blob c" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header>
+    <nav role="navigation" aria-label="Main">
+      <div class="brand" style="gap:12px;">
+        <div class="logo" aria-hidden="true">KA</div>
+        <div style="display:flex;flex-direction:column;">
+          <span style="font-weight:700">Kavya A</span>
+          <span style="font-size:12px;color:var(--muted)">Computer Science Student</span>
+        </div>
+      </div>
+
+      <div class="nav-links" id="navLinks" aria-hidden="false">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="socials">
+        <a class="icon-btn" title="LinkedIn" href="https://www.linkedin.com/in/kavya-a-b321a82a1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <!-- LinkedIn SVG -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v16H0zM8 8h4.8v2.2h.1c.67-1.2 2.3-2.4 4.7-2.4 5 0 5.9 3.3 5.9 7.6V24h-5V16.8c0-1.7 0-3.9-2.4-3.9-2.4 0-2.8 1.9-2.8 3.8V24H8z" fill="white"/></svg>
+        </a>
+        <a class="icon-btn" title="GitHub" href="https://github.com/kavyaa0611-deeya" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <!-- GitHub SVG -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.66.5 12.02c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55 0-.28-.01-1.02-.01-2-3.2.7-3.88-1.55-3.88-1.55-.53-1.36-1.3-1.72-1.3-1.72-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.26 3.4.97.1-.76.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.25.45-2.27 1.2-3.07-.12-.3-.52-1.53.12-3.18 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.18 3.2-1.18.64 1.65.24 2.88.12 3.18.75.8 1.2 1.82 1.2 3.07 0 4.41-2.7 5.39-5.27 5.67.41.36.77 1.08.77 2.18 0 1.58-.01 2.84-.01 3.23 0 .3.2.66.79.55A11.53 11.53 0 0 0 23.5 12C23.5 5.66 18.35.5 12 .5z" fill="white"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page content -->
+  <main class="wrap" id="main">
+    <!-- HOME -->
+    <section id="home" class="hero" aria-labelledby="homeTitle">
+      <div class="hero-grid">
+        <div class="intro shadow-soft">
+          <h1 class="title" id="homeTitle">Hi — I'm <span style="color:var(--accent)">Kavya A</span></h1>
+          <p class="sub">Computer Science Student • Passionate about AI, ML, and Web Development. Quick learner with strong problem-solving skills and a desire to build impactful software.</p>
+
+          <div style="display:flex;gap:18px;align-items:center;margin-bottom:16px">
+            <a href="#projects" class="btn">See Projects</a>
+            <a href="#contact" class="btn secondary">Contact Me</a>
+          </div>
+
+          <p class="muted" style="font-size:14px;margin-top:10px">📍 Mangalore • 📧 <a class="link-inline" href="mailto:kavyaa0611@gmail.com">kavyaa0611@gmail.com</a> • 📞 +91 9108507953</p>
+
+          <div style="margin-top:18px">
+            <strong style="font-size:13px">Core interests:</strong>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <span class="tag">AI</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Web Development</span>
+              <span class="tag">Cloud</span>
+              <span class="tag">Data Analytics</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-card">
+        <div class="avatar">
+  <img src="kavya.jpeg" alt="Kavya A" style="width:100%;height:100%;border-radius:18px;object-fit:cover;">
+        </div>
+          <div style="text-align:center">
+            <div style="font-weight:700">Kavya A</div>
+            <div class="muted" style="font-size:13px">Computer Science Student</div>
+          </div>
+
+          <div class="contact-mini">
+            <div class="mini-row"><div class="mini-label">Education</div><div class="mini-value">B.E. — Srinivas Institute (CGPA 8.88)</div></div>
+            <div class="mini-row"><div class="mini-label">Graduation</div><div class="mini-value">2025</div></div>
+            <div class="mini-row"><div class="mini-label">Languages</div><div class="mini-value">English, Kannada</div></div>
+          </div>
+
+          <div style="width:100%;display:flex;gap:10px;justify-content:center;margin-top:6px">
+            <a class="btn" href="https://www.linkedin.com/in/kavya-a-b321a82a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn secondary" href="https://github.com/kavyaa0611-deeya" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <div class="section-title">
+        <h2 id="aboutTitle">About</h2>
+        <p class="section-sub">Enthusiastic and motivated Computer Science student eager to apply academic knowledge and skills into a professional environment.</p>
+      </div>
+
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+        <div style="flex:1;min-width:280px">
+          <div class="contact-card" style="padding:18px;border-radius:12px">
+            <p style="margin-top:0">
+              I am an enthusiastic and motivated computer science student with experience in AI/ML, web development, and database systems. I enjoy solving real-world problems using data-driven approaches and building clean, responsive web applications. Quick learner, team player, and passionate about continuous growth.
+            </p>
+            <ul style="margin:12px 0 0 18px;color:var(--muted)">
+              <li>CGPA: 8.88/10 (till 6th semester)</li>
+              <li>Strong foundations in C, Python, Data Structures</li>
+              <li>Experience with HTML/CSS/JS, SQL, Streamlit</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="width:360px">
+          <div class="contact-card">
+            <h4 style="margin:0 0 6px 0">Education</h4>
+            <p style="margin:0;color:var(--muted)">
+              <strong>Bachelor of Engineering</strong><br>
+              Srinivas Institute of Technology, Mangalore (2022 — 2025)<br>
+              CGPA: <strong>8.88 / 10.00</strong>
+            </p>
+            <hr style="border:none;height:1px;background:rgba(255,255,255,0.03);margin:12px 0">
+            <h4 style="margin:0 0 6px 0">Certifications & Internships</h4>
+            <p class="muted" style="margin:0">
+              Web development (InternPe)<br>
+              AIML virtual internship<br>
+              Android development virtual internship<br>
+              Cybersecurity virtual internship
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-labelledby="skillsTitle">
+      <div class="section-title">
+        <h2 id="skillsTitle">Skills</h2>
+        <p class="section-sub">Technical and soft skills I use to build projects and deliver results.</p>
+      </div>
+
+      <div class="card-grid" style="margin-top:8px">
+        <div class="project">
+          <h3>Technical Skills</h3>
+          <p class="muted">Languages, tools and frameworks I work with:</p>
+          <div style="margin-top:12px" class="skills">
+            <div class="skill">C Programming</div>
+            <div class="skill">Python</div>
+            <div class="skill">HTML5 / CSS3 / JavaScript</div>
+            <div class="skill">SQL / Databases</div>
+            <div class="skill">AI / ML (CNN)</div>
+            <div class="skill">Streamlit</div>
+            <div class="skill">Data Analytics (Excel)</div>
+            <div class="skill">Cloud Basics</div>
+          </div>
+        </div>
+
+        <div class="project">
+          <h3>Soft Skills</h3>
+          <p class="muted">How I collaborate & deliver</p>
+          <div style="margin-top:12px" class="skills">
+            <div class="skill">Teamwork</div>
+            <div class="skill">Time Management</div>
+            <div class="skill">Leadership</div>
+            <div class="skill">Effective Communication</div>
+            <div class="skill">Quick Learner</div>
+          </div>
+        </div>
+
+        <div class="project">
+          <h3>Interests</h3>
+          <p class="muted">Areas I like to explore</p>
+          <div style="margin-top:12px" class="skills">
+            <div class="skill">AI & Deep Learning</div>
+            <div class="skill">Web Development</div>
+            <div class="skill">Cloud Computing</div>
+            <div class="skill">Cybersecurity</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- PROJECTS -->
+<section id="projects" aria-labelledby="projectsTitle">
+  <div class="section-title">
+    <h2 id="projectsTitle">Projects</h2>
+    <p class="section-sub">Some of my key academic and practical projects.</p>
+  </div>
+
+  <div class="card-grid" style="margin-top:8px">
+    <!-- Project 1 -->
+    <article class="project">
+      <h3>Tomato Plant Leaf Disease Prediction</h3>
+      <p class="muted">
+        A CNN-based model that predicts diseases affecting tomato leaves. The project uses deep learning with Streamlit for visualization and interaction.
+      </p>
+      <div class="tags">
+        <span class="tag">CNN</span>
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Computer Vision</span>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <a class="btn" href="https://github.com/kavyaa0611-deeya" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project">
+      <h3>Career Classifier</h3>
+      <p class="muted">
+        A web-based machine learning model that predicts suitable career paths for students based on their academic background and skills.
+        Built using Python, Flask, and Scikit-learn.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Flask</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Scikit-learn</span>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <a class="btn" href="https://github.com/kavyaa0611-deeya/career-classifier" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project">
+      <h3>Smart Healthcare System</h3>
+      <p class="muted">
+        A smart healthcare application designed to manage patient data and use AI for early disease prediction.
+        Integrates IoT and web technologies for real-time monitoring.
+      </p>
+      <div class="tags">
+        <span class="tag">AI</span>
+        <span class="tag">IoT</span>
+        <span class="tag">Python</span>
+        <span class="tag">Flask</span>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <a class="btn" href="https://github.com/kavyaa0611-deeya/smart-healthcare" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <div class="section-title">
+        <h2 id="contactTitle">Contact</h2>
+        <p class="section-sub">Interested in collaborating or have questions? Send me a message or reach out via email or LinkedIn.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="contact-card">
+            <h3 style="margin-top:0">Get in touch</h3>
+            <p class="muted">Email me at <a class="link-inline" href="mailto:kavyaa0611@gmail.com">kavyaa0611@gmail.com</a> or message me on LinkedIn.</p>
+
+            <div style="margin-top:12px">
+              <div class="mini-row" style="margin-bottom:8px"><div class="mini-label">Phone</div><div class="mini-value">+91 9108507953</div></div>
+              <div class="mini-row" style="margin-bottom:8px"><div class="mini-label">Location</div><div class="mini-value">Mangalore</div></div>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:10px;">
+              <a class="btn" href="mailto:kavyaa0611@gmail.com">Email</a>
+              <a class="btn secondary" href="https://www.linkedin.com/in/kavya-a-b321a82a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+
+            <p class="meta">Prefer to include a short message—I'll reply within a few business days.</p>
+          </div>
+        </div>
+
+        <aside>
+          <form class="contact-card" id="contactForm" onsubmit="return handleSubmit(event)" aria-label="Contact form">
+            <div class="contact-field">
+              <label for="name" class="mini-label">Your name</label>
+              <input id="name" class="input" name="name" placeholder="Your full name" required>
+            </div>
+            <div class="contact-field">
+              <label for="email" class="mini-label">Email</label>
+              <input id="email" class="input" type="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="contact-field">
+              <label for="message" class="mini-label">Message</label>
+              <textarea id="message" class="textarea" name="message" placeholder="Tell me about your project or question..." required></textarea>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button class="btn" type="submit">Send message</button>
+              <span id="formStatus" class="muted" style="font-size:13px"></span>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="max-width:var(--max-width);margin:0 auto;padding:8px 18px;">
+        <div style="display:flex;gap:14px;justify-content:center;align-items:center;margin-bottom:8px">
+          <a class="link-inline" href="https://www.linkedin.com/in/kavya-a-b321a82a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="link-inline" href="https://github.com/kavyaa0611-deeya" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="muted">•</span>
+          <a class="link-inline" href="mailto:kavyaa0611@gmail.com">kavyaa0611@gmail.com</a>
+        </div>
+        <div class="muted">© <span id="year"></span> Kavya A — Built with care • Designed for readability</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for in-page links (modern browsers)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          // update URL hash without jumping
+          history.replaceState(null,'',this.getAttribute('href'));
+        }
+      });
+    });
+
+    // IntersectionObserver to highlight active nav link
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const id = entry.target.id;
+        const link = document.querySelector('.nav-links a[href="#' + id + '"]');
+        if(entry.isIntersecting){
+          navLinks.forEach(n=>n.classList.remove('active'));
+          if(link) link.classList.add('active');
+        }
+      });
+    }, {root:null, rootMargin:'-40% 0px -40% 0px', threshold:0});
+
+    sections.forEach(s=>observer.observe(s));
+
+    // Contact form handler (demo: uses mailto fallback)
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Portfolio message from ' + name);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      // Open user's email client as a simple fallback
+      const mailto = `mailto:kavyaa0611@gmail.com?subject=${subject}&body=${body}`;
+      document.getElementById('formStatus').textContent = 'Opening email client...';
+      window.location.href = mailto;
+      // If you later add a backend, replace with fetch() to send an email via server.
+      return false;
+    }
+
+    // Small accessibility tweak: keyboard focus visible
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
